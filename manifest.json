@@ -1,0 +1,14 @@
+{
+  "name": "Ceyhun Fotoğrafçılık Studio",
+  "short_name": "Ceyhun",
+  "description": "Diyarbakır'da düğün, nişan, gelin-damat ve dış çekim. 13+ yıl deneyim, büyük albümler.",
+  "lang": "tr",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#171210",
+  "theme_color": "#171210",
+  "icons": [
+    { "src": "images/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "images/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
