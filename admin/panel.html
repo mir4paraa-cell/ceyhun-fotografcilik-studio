@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -104,9 +103,44 @@ td select,td input{min-width:120px;padding:8px;font-size:12px}
     <input id="email" type="email" autocomplete="username" required placeholder="Yönetici e-postası">
     <label for="password">Şifre</label>
     <input id="password" type="password" autocomplete="current-password" required placeholder="Şifren">
+    <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:#5a5a6a;margin:4px 0 2px">
+      <input type="checkbox" id="rememberMe" checked> Beni hatırla
+    </label>
     <div class="actions"><button class="btn" id="loginBtn" type="submit">Giriş yap</button></div>
   </form>
   <div id="loginStatus" class="message" role="status"></div>
+</section>
+
+<section id="mfaView" class="card login hidden">
+  <div class="brand">
+    <div class="logo">CS</div>
+    <div><h1>CEYHUN STUDIO</h1><div class="muted">İki adımlı doğrulama 🛡️</div></div>
+  </div>
+  <p class="muted" id="mfaTopHint">Şifren doğru. Son adım: telefonundaki kod.</p>
+  <div id="mfaEnrollBox" class="hidden">
+    <p class="muted">Telefonuna bir kez <b>kod uygulaması</b> kur (Google Authenticator ya da uyumlu bir uygulama) ve aşağıdaki <b>QR'ı okut</b>:</p>
+    <div style="text-align:center;background:#fff;border-radius:12px;border:1px solid #e8e8ee;padding:10px;display:flex;gap:8px;justify-content:center;margin:10px 0">
+      <img id="mfaQr" alt="Doğrulayıcı QR kodu" style="width:168px;height:168px;display:block">
+    </div>
+    <details>
+      <summary style="cursor:pointer;font-size:13px">QR okutulamıyorsa: kurulum anahtarını elle gir</summary>
+      <p style="font-size:13px;margin-top:8px;background:#f8f3ec;border-radius:10px;padding:12px">Uygulamada <i>Kurulum anahtarı gir</i> yolunu seç ve şunu yaz:<br><code id="mfaSecret" style="font-weight:800;user-select:all;word-break:break-all"></code></p>
+    </details>
+  </div>
+  <div id="mfaVerifyBox">
+    <p class="muted" id="mfaHint">Uygulamada şu anda görünen <b>6 haneli kodu</b> gir:</p>
+    <p class="message hidden" id="mfaStaleNote">Yarım kalan eski bir kurulum bulundu; doğrulamadan sonra otomatik silinecek.</p>
+  </div>
+  <form id="mfaForm">
+    <label for="mfaCode">6 haneli kod</label>
+    <input id="mfaCode" type="text" inputmode="numeric" pattern="[0-9]{6}" autocomplete="one-time-code" maxlength="6" placeholder="······" style="text-align:center;font-size:22px;letter-spacing:.35em" required>
+    <div class="actions"><button class="btn" id="mfaSubmitBtn" type="submit">Doğrula ve giriş yap</button></div>
+  </form>
+  <div id="mfaStatus" class="message" role="status"></div>
+  <div style="border-top:1px solid #e8e8ee;margin-top:14px;padding-top:10px;display:flex;justify-content:space-between;align-items:center;gap:10px">
+    <span class="muted" style="font-size:12px">Kod her 30 saniyede yenilenir.</span>
+    <button type="button" id="mfaCancelBtn" style="background:none;border:0;color:#8a8a99;font-size:12px;cursor:pointer;text-decoration:underline;padding:0">Vazgeç</button>
+  </div>
 </section>
 
 <section id="adminView" class="hidden">
@@ -232,7 +266,9 @@ td select,td input{min-width:120px;padding:8px;font-size:12px}
         <div><label for="newBridePhone">Gelin telefonu</label><input id="newBridePhone" type="tel"></div>
         <div><label for="newGroomPhone">Damat telefonu</label><input id="newGroomPhone" type="tel"></div>
         <div><label for="newEvent">Çekim türü</label><input id="newEvent" placeholder="Düğün, kına, dış çekim..."></div>
-        <div><label for="newDate">Çekim tarihi</label><input id="newDate" type="date" required></div>
+        <div><label for="newDate">Çekim tarihi (1.)</label><input id="newDate" type="date" required></div>
+        <div><label for="newDate2">2. çekim tarihi (isteğe bağlı)</label><input id="newDate2" type="date"></div>
+        <div><label for="newDate2Label">2. tarihin adı</label><select id="newDate2Label"><option value="">—</option><option value="Kına Gecesi">Kına Gecesi</option><option value="Nişan">Nişan</option><option value="Düğün">Düğün</option><option value="Dış Çekim">Dış Çekim</option><option value="Salon Çekimi">Salon Çekimi</option><option value="Diğer">Diğer</option></select></div>
         <div><label for="newPackage">Paket adı</label><input id="newPackage" placeholder="Premium"></div>
         <div><label for="newPrice">Toplam paket tutarı (₺)</label><input id="newPrice" type="number" min="0" step="0.01" value="0" required></div>
         <div><label for="newDeposit">Alınan kapora (₺)</label><input id="newDeposit" type="number" min="0" step="0.01" value="0"></div>
@@ -250,8 +286,8 @@ td select,td input{min-width:120px;padding:8px;font-size:12px}
 <script>
 'use strict';
 
-const SUPABASE_URL = "https://nzriewxchkcfeknkbwuu.supabase.co";
-const SUPABASE_KEY = "sb_publishable_tZemFcdKUDB-l7ozX2ezbA_rK542nOI";
+const SUPABASE_URL = "https://ndnabwocjmvzmuifxzon.supabase.co";
+const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5kbmFid29jam12em11aWZ4em9uIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQwNzU0MzgsImV4cCI6MjEwOTY1MTQzOH0.uncIcfrF5UayqNhXFGLTCBhi6wI5hatuhVBjHXew3sM";
 const BUCKET = "site fotolar";
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const $ = id => document.getElementById(id);
@@ -327,6 +363,7 @@ async function enterAdmin(user) {
     message("loginStatus","Yönetici kontrolü yapılamadı: " + e.message,"error");
   }
 }
+try { const savedEmail = localStorage.getItem("ceyhunAdminEmail"); if (savedEmail) $("email").value = savedEmail; } catch(_) {}
 $("loginForm").addEventListener("submit", async e => {
   e.preventDefault();
   $("loginBtn").disabled = true;
@@ -337,7 +374,7 @@ $("loginForm").addEventListener("submit", async e => {
       password:$("password").value
     });
     if (error) throw error;
-    await enterAdmin(data.user);
+    await routeAfterPassword(data.user);
   } catch (e) {
     message("loginStatus","Giriş başarısız: " + e.message,"error");
   } finally {
@@ -349,6 +386,154 @@ $("logoutBtn").addEventListener("click", async () => {
   currentUser = null;
   showLogin();
   message("loginStatus","Güvenli çıkış yapıldı.","success");
+});
+
+/* ====== iKİ ADIMLI DOĞRULAMA (TOTP) ====== */
+let mfaUser = null, mfaFactorId = null, mfaChallengeId = null;
+function factorsListOf(res) {
+  const d = res && res.data;
+  if (Array.isArray(d)) return d;
+  return (d && d.totp) || [];
+}
+function normFactorType(f) {
+  return f.type || f.factor_type || "totp";
+}
+// Faktör listesi: yeni auth motoru /user cevabında "factors" alanı kullanıyor;
+// listFactors() eski "mfa_factors" alanını okuduğu için boş dönebiliyor.
+async function factorsFromUser() {
+  let list = [];
+  try {
+    const {data, error} = await db.auth.getUser();
+    if (!error && data && data.user) {
+      const u = data.user;
+      if (Array.isArray(u.factors)) list = u.factors;
+      else if (Array.isArray(u.mfa_factors)) list = u.mfa_factors;
+    }
+  } catch(_) {}
+  if (!list.length) {
+    try {
+      const {data, error} = await db.auth.mfa.listFactors();
+      if (!error) list = factorsListOf(data);
+    } catch(_) {}
+  }
+  return list || [];
+}
+function showMfa() {
+  $("loginView").classList.add("hidden");
+  $("adminView").classList.add("hidden");
+  $("mfaView").classList.remove("hidden");
+}
+async function routeAfterPassword(user) {
+  try {
+    if (!(await verifyAdmin(user))) {
+      await db.auth.signOut();
+      currentUser = null;
+      showLogin();
+      message("loginStatus","Bu hesap yönetici olarak yetkilendirilmemiş.","error");
+      return;
+    }
+  } catch (e) {
+    await db.auth.signOut();
+    currentUser = null;
+    showLogin();
+    message("loginStatus","Yönetici kontrolü yapılamadı: " + e.message,"error");
+    return;
+  }
+  try {
+    const {data:lvl, error:lvlErr} = await db.auth.mfa.getAuthenticatorAssuranceLevel();
+    if (!lvlErr && lvl && lvl.currentLevel === "aal2") { await enterAdmin(user); return; }
+  } catch (_) {}
+  await startMfa(user);
+}
+async function startMfa(user) {
+  mfaUser = user; mfaFactorId = null; mfaChallengeId = null;
+  $("mfaCode").value = "";
+  $("mfaStaleNote").classList.add("hidden");
+  try {
+    const all = await factorsFromUser();
+    const verified = all.filter(f => normFactorType(f) === "totp" && f.status === "verified");
+    const stale = all.filter(f => normFactorType(f) === "totp" && f.status !== "verified");
+    $("mfaHint").textContent = "Uygulamada şu anda görünen 6 haneli kodu gir:";
+    if (!verified.length) {
+      message("mfaStatus","Güvenlik anahtarı hazırlanıyor...");
+      for (const f of stale) {
+        try { await db.auth.mfa.unenroll({ factorId: f.id }); } catch(_) {}
+      }
+      let en = null;
+      try {
+        const r = await db.auth.mfa.enroll({ factorType:"totp", friendlyName:("Ceyhun Panel " + Date.now()) });
+        if (r.error) throw r.error;
+        en = r.data;
+      } catch(_) {
+        const r2 = await db.auth.mfa.enroll({ factorType:"totp" });
+        if (r2.error) throw r2.error;
+        en = r2.data;
+      }
+      $("mfaQr").src = en.totp.qr_code;
+      $("mfaSecret").textContent = en.totp.secret || "";
+      mfaFactorId = en.id;
+      $("mfaEnrollBox").classList.remove("hidden");
+      $("mfaVerifyBox").classList.remove("hidden");
+      $("mfaHint").innerHTML = "YENİ QR'ı uygulamada okut (uygulamada eski bir kayıt kaldıysa onu sil — artık geçersiz) ve görünen <b>6 haneli kodu</b> gir:";
+    } else {
+      mfaFactorId = verified[0].id;
+      $("mfaEnrollBox").classList.add("hidden");
+      $("mfaVerifyBox").classList.remove("hidden");
+      if (stale.length) $("mfaStaleNote").classList.remove("hidden");
+    }
+    showMfa();
+    message("mfaStatus","");
+    setTimeout(()=>{ try{$("mfaCode").focus();}catch(_){} }, 80);
+  } catch (e) {
+    await db.auth.signOut();
+    currentUser = null;
+    showLogin();
+    message("loginStatus","Doğrulama adımı başlatılamadı: " + e.message,"error");
+  }
+}
+$("mfaForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  if (!mfaUser) return;
+  const code = ($("mfaCode").value || "").replace(/\D+/g,"");
+  if (code.length !== 6) { message("mfaStatus","Kod 6 haneli olmalı.","error"); return; }
+  $("mfaSubmitBtn").disabled = true;
+  message("mfaStatus","Kod doğrulanıyor...");
+  try {
+    if (!mfaChallengeId) {
+      const {data:ch, error:chErr} = await db.auth.mfa.challenge({ factorId: mfaFactorId });
+      if (chErr) throw chErr;
+      mfaChallengeId = ch.id;
+    }
+    const res = await db.auth.mfa.verify({ factorId: mfaFactorId, challengeId: mfaChallengeId, code });
+    if (res.error) throw res.error;
+    if (res.data && res.data.session) {
+      try { await db.auth.setSession({ access_token: res.data.session.access_token, refresh_token: res.data.session.refresh_token }); } catch(_) {}
+    }
+    mfaChallengeId = null;
+    $("mfaCode").value = "";
+    try { $("rememberMe").checked ? localStorage.setItem("ceyhunAdminEmail", $("email").value.trim()) : localStorage.removeItem("ceyhunAdminEmail"); } catch(_) {}
+    message("mfaStatus","Doğrulandı. Panel açılıyor...");
+    try {
+      const fl = await factorsFromUser();
+      for (const f of fl.filter(x => normFactorType(x) === "totp" && x.status !== "verified")) {
+        try { await db.auth.mfa.unenroll({ factorId: f.id }); } catch(_) {}
+      }
+    } catch(_) {}
+    const u = mfaUser; mfaUser = null;
+    await enterAdmin(u);
+  } catch (err) {
+    mfaChallengeId = null;
+    $("mfaCode").value = "";
+    message("mfaStatus","Kod doğrulanamadı: " + err.message + "\nUygulamadan YENİ kodu deneyin.","error");
+  } finally {
+    $("mfaSubmitBtn").disabled = false;
+  }
+});
+$("mfaCancelBtn").addEventListener("click", async () => {
+  try { await db.auth.signOut(); } catch(_) {}
+  mfaUser = null; mfaFactorId = null; mfaChallengeId = null;
+  showLogin();
+  message("loginStatus","");
 });
 
 async function loadReservations() {
@@ -395,7 +580,7 @@ function getFilteredReservations() {
   return reservations.filter(r => {
     const text = [r.bride_name,r.groom_name,r.bride_phone,r.groom_phone,r.event_type,r.shoot_location,r.venue_address,r.package_name,r.notes].join(" ").toLocaleLowerCase("tr-TR");
     return text.includes(query) && (!status || r.reservation_status === status) &&
-      (!payment || r.payment_status === payment) && (!date || r.shoot_date === date);
+      (!payment || r.payment_status === payment) && (!date || r.shoot_date === date || r.shoot_date2 === date);
   });
 }
 function renderReservations() {
@@ -410,11 +595,12 @@ function renderReservations() {
     const phone = (r.bride_phone || r.groom_phone || "").replace(/[^\d+]/g,"");
     const whatsappPhone = phone.startsWith("0") ? "90"+phone.slice(1) : phone;
     const whatsapp = whatsappPhone ? `https://wa.me/${encodeURIComponent(whatsappPhone)}` : "";
+    const secondDateTxt = r.shoot_date2 ? `${esc(r.shoot_date2)}${r.shoot_date2_label ? ` (${esc(r.shoot_date2_label)})` : ""}` : "";
     return `<tr>
       <td>
         <div class="customer">${esc(name)}</div>
         <div class="small">Gelin: ${esc(r.bride_phone || "—")}<br>Damat: ${esc(r.groom_phone || "—")}</div>
-        <div class="small"><b>Tarih:</b> ${esc(r.shoot_date || "Belirtilmedi")}</div>
+        <div class="small"><b>Tarih:</b> ${esc(r.shoot_date || "Belirtilmedi")}${secondDateTxt ? `<br><b>2. tarih:</b> ${secondDateTxt}` : ""}</div>
         <div class="small"><b>Çekim:</b> ${esc(r.event_type || "—")}</div>
         <div class="small"><b>Yer:</b> ${esc(r.shoot_location || "—")}</div>
         ${r.venue_address ? `<div class="small"><b>Adres:</b> ${esc(r.venue_address)}</div>` : ""}
@@ -529,7 +715,7 @@ function renderFinance() {
     <thead><tr><th>Müşteri</th><th>Tarih</th><th>Paket</th><th>Toplam</th><th>Kapora</th><th>Kalan</th></tr></thead>
     <tbody>${unpaid.map(r=>`<tr>
       <td>${esc([r.bride_name,r.groom_name].filter(Boolean).join(" & ")||"İsimsiz")}</td>
-      <td>${esc(r.shoot_date||"—")}</td><td>${esc(r.package_name||"—")}</td>
+      <td>${esc(r.shoot_date||"—")}${r.shoot_date2?`<br><span class="small">${esc(r.shoot_date2)}${r.shoot_date2_label?" ("+esc(r.shoot_date2_label)+")":""}</span>`:""}</td><td>${esc(r.package_name||"—")}</td>
       <td>${money(totalPrice(r))}</td><td>${money(depositPrice(r))}</td><td><b>${money(Math.max(0,remainingBalance(r)))}</b></td>
     </tr>`).join("")}</tbody></table></div>` : '<div class="empty">Bekleyen ödeme görünmüyor.</div>';
 }
@@ -539,9 +725,10 @@ function csvCell(value) {
 $("exportCsv").addEventListener("click",()=>{
   const rows = getFilteredReservations();
   if (!rows.length) { alert("Dışa aktarılacak kayıt bulunamadı."); return; }
-  const headers = ["ID","Gelin","Damat","Gelin telefonu","Damat telefonu","Çekim türü","Tarih","Yer","Adres","Paket","Toplam tutar","Kapora","Ek ödeme","Kalan","Ödeme durumu","Randevu durumu","Notlar"];
+  const headers = ["ID","Gelin","Damat","Gelin telefonu","Damat telefonu","Çekim türü","Tarih","2. Tarih","2. Tarih adı","Yer","Adres","Paket","Toplam tutar","Kapora","Ek ödeme","Kalan","Ödeme durumu","Randevu durumu","Notlar"];
   const lines = [headers,...rows.map(r=>[
     r.id,r.bride_name,r.groom_name,r.bride_phone,r.groom_phone,r.event_type,r.shoot_date,
+    r.shoot_date2||"",r.shoot_date2_label||"",
     r.shoot_location,r.venue_address,r.package_name,totalPrice(r),depositPrice(r),extraPayment(r),
     Math.max(0,remainingBalance(r)),r.payment_status,r.reservation_status,r.notes
   ])].map(row=>row.map(csvCell).join(";")).join("\r\n");
@@ -568,9 +755,13 @@ function renderCalendar() {
     else if(i>=offset+days){num=i-offset-days+1;date=new Date(year,month+1,num);other=true;}
     else{num=i-offset+1;date=new Date(year,month,num);}
     const key = `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,"0")}-${String(date.getDate()).padStart(2,"0")}`;
-    const events = reservations.filter(r=>r.shoot_date===key&&r.reservation_status!=="İptal");
+    const events = reservations.filter(r=>r.reservation_status!=="İptal"&&(r.shoot_date===key||(r.shoot_date2===key&&r.shoot_date2!==r.shoot_date)));
     html += `<div class="day ${other?"other":""} ${key===todayKey?"today":""}"><strong>${num}</strong>
-      ${events.map(r=>`<div class="event" data-reservation="${esc(r.id)}">${esc([r.bride_name,r.groom_name].filter(Boolean).join(" & ")||r.package_name||"Çekim")}</div>`).join("")}
+      ${events.map(r=>{
+        const isSecond = r.shoot_date2===key&&r.shoot_date2!==r.shoot_date;
+        const label = ([r.bride_name,r.groom_name].filter(Boolean).join(" & ")||r.package_name||"Çekim")+(isSecond&&r.shoot_date2_label?" · "+r.shoot_date2_label:"");
+        return `<div class="event" data-reservation="${esc(r.id)}">${esc(label)}</div>`;
+      }).join("")}
     </div>`;
   }
   $("calendar").innerHTML = html;
@@ -608,6 +799,9 @@ $("newReservationForm").addEventListener("submit",async e=>{
   if (price<0 || deposit<0 || !Number.isFinite(price) || !Number.isFinite(deposit)) {
     message("newReservationStatus","Tutarlar geçerli olmalı.","error"); return;
   }
+  if ($("newDate2").value && $("newDate2").value === $("newDate").value) {
+    message("newReservationStatus","2. tarih 1. tarihle aynı olamaz.","error"); return;
+  }
   const payload = {
     bride_name:$("newBride").value.trim(),
     groom_name:$("newGroom").value.trim() || null,
@@ -615,6 +809,8 @@ $("newReservationForm").addEventListener("submit",async e=>{
     groom_phone:$("newGroomPhone").value.trim() || null,
     event_type:$("newEvent").value.trim() || null,
     shoot_date:$("newDate").value,
+    shoot_date2:$("newDate2").value || null,
+    shoot_date2_label:($("newDate2").value ? ($("newDate2Label").value || null) : null),
     shoot_location:$("newLocation").value.trim() || null,
     venue_address:$("newAddress").value.trim() || null,
     package_name:$("newPackage").value.trim() || null,
@@ -702,7 +898,7 @@ $("refreshBtn").addEventListener("click",loadGallery);
 (async function init(){
   const {data,error}=await db.auth.getSession();
   if(error){message("loginStatus","Oturum kontrol edilemedi: "+error.message,"error");return;}
-  if(data.session) await enterAdmin(data.session.user);
+  if(data.session) await routeAfterPassword(data.session.user);
 })();
 db.auth.onAuthStateChange(event=>{
   if(event==="SIGNED_OUT"){currentUser=null;showLogin();}
@@ -710,4 +906,3 @@ db.auth.onAuthStateChange(event=>{
 </script>
 </body>
 </html>
-```

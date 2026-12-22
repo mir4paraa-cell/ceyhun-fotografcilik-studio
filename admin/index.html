@@ -163,6 +163,11 @@ button:disabled{
             required
         >
 
+        <label style="display:flex;align-items:center;gap:8px;font-size:14px;color:#8a7d66;margin:2px 0 18px">
+            <input type="checkbox" id="rememberMe" checked>
+            <span>Beni hatırla</span>
+        </label>
+
         <button id="loginButton" type="submit">
             Admin Girişi Yap
         </button>
@@ -188,7 +193,7 @@ import { createClient } from
    ============================== */
 
 const SUPABASE_URL =
-"https://nzriewxchkcfeknkbwuu.supabase.co";
+"https://ndnabwocjmvzmuifxzon.supabase.co";
 
 /*
    Buraya daha önce kullandığımız
@@ -198,7 +203,7 @@ const SUPABASE_URL =
    tekrar göstermiyorum.
 */
 const SUPABASE_PUBLISHABLE_KEY =
-"sb_publishable_tZemFcdKUDB-l7ozX2ezbA_rK542nOI";
+"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5kbmFid29jam12em11aWZ4em9uIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQwNzU0MzgsImV4cCI6MjEwOTY1MTQzOH0.uncIcfrF5UayqNhXFGLTCBhi6wI5hatuhVBjHXew3sM";
 
 
 const supabase = createClient(
@@ -225,6 +230,14 @@ document.getElementById("loginButton");
 
 const errorBox =
 document.getElementById("error");
+
+/* Beni hatırla: kayıtlı e-postayı doldur */
+try{
+    const savedEmail = localStorage.getItem("ceyhunAdminEmail");
+    if(savedEmail){
+        emailInput.value = savedEmail;
+    }
+}catch(_){}
 
 
 /* ==============================
@@ -298,6 +311,16 @@ loginForm.addEventListener("submit", async function(e){
             );
 
         }
+
+        /* Beni hatırla: e-postayı sakla */
+        try{
+            var rmBox = document.getElementById("rememberMe");
+            if(rmBox && rmBox.checked){
+                localStorage.setItem("ceyhunAdminEmail", email);
+            } else {
+                localStorage.removeItem("ceyhunAdminEmail");
+            }
+        }catch(_){}
 
 
         /* ==========================
