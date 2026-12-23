@@ -469,6 +469,61 @@ html::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#8a7350,#c8a25e)
   .cd-num b.tick,.sn-mini-nums b.tick{animation:none}
 }
 </style>
+<style id="newyear-2027">
+/* ===== 2027 YILBAŞI · HAVAI FİŞEK, KONFETİ VE FİYAT GÜNCELLEMESİ ===== */
+#ny-sky{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.ny-bar{position:relative;z-index:1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;margin:0 0 17px;padding:11px 15px;border-radius:14px;border:1px solid rgba(255,215,130,.45);background:linear-gradient(115deg,rgba(141,48,55,.92),rgba(58,24,20,.94) 48%,rgba(102,62,14,.92));box-shadow:0 12px 32px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,232,180,.22);overflow:hidden;color:#fff5df}
+.ny-bar::before{content:"";position:absolute;top:-30%;bottom:-30%;left:-40%;width:28%;background:linear-gradient(100deg,transparent,rgba(255,232,170,.3),transparent);transform:skewX(-20deg);animation:nyShine 4.2s ease-in-out infinite;pointer-events:none}
+@keyframes nyShine{0%,16%{left:-40%}70%,100%{left:135%}}
+.ny-bar-l{position:relative;z-index:1;display:inline-flex;align-items:center;gap:9px;font-size:12px;font-weight:800;letter-spacing:.06em;line-height:1.35}
+.ny-bar-l b{color:#ffe08e;font-weight:900;white-space:nowrap}
+.ny-ico{display:inline-flex;align-items:center;justify-content:center;width:27px;height:27px;border-radius:50%;background:linear-gradient(135deg,#fff0b3,#e8b13c);color:#3b2406;font-size:15px;box-shadow:0 0 16px rgba(255,207,92,.55);animation:nyBounce 2.6s ease-in-out infinite;flex:0 0 auto}
+@keyframes nyBounce{0%,100%{transform:rotate(-8deg) scale(1)}50%{transform:rotate(10deg) scale(1.12)}}
+.ny-timer{position:relative;z-index:1;display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;letter-spacing:.1em;color:#f4e2c4;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ny-timer>span{margin-right:3px;color:#e9cfa0}
+.ny-timer small{font-size:10px;color:#e9cfa0;margin:0 3px 0 1px}
+.ny-timer b{display:inline-block;min-width:22px;padding:3px 5px;border-radius:6px;background:rgba(255,240,200,.14);color:#ffe08e;text-align:center;box-shadow:inset 0 0 0 1px rgba(255,220,150,.25)}
+.ny-timer b.tick{animation:nyTick .45s ease}
+@keyframes nyTick{0%{transform:translateY(-42%);opacity:.2}100%{transform:none;opacity:1}}
+.ny-stars{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.ny-stars i{position:absolute;width:3px;height:3px;border-radius:50%;background:#ffe8a6;box-shadow:0 0 7px #ffd166;opacity:0;animation:nyTwinkle 2.4s ease-in-out infinite}
+.ny-stars i:nth-child(1){left:6%;top:20%;animation-delay:.1s}
+.ny-stars i:nth-child(2){left:24%;top:75%;animation-delay:.8s}
+.ny-stars i:nth-child(3){left:51%;top:30%;animation-delay:1.5s}
+.ny-stars i:nth-child(4){left:72%;top:68%;animation-delay:.4s}
+.ny-stars i:nth-child(5){left:88%;top:22%;animation-delay:1.9s}
+.ny-stars i:nth-child(6){left:38%;top:82%;animation-delay:1.1s}
+@keyframes nyTwinkle{0%,100%{opacity:0;transform:scale(.5)}50%{opacity:1;transform:scale(1.5)}}
+.ny-price{display:inline-block;padding:4px 10px;border-radius:999px;background:linear-gradient(135deg,#8d3037,#5d1b20);color:#fff2d6;font-size:.82em;font-weight:900;letter-spacing:.06em;box-shadow:0 4px 14px rgba(141,48,55,.3);animation:nyPulse 2.4s ease-in-out infinite;white-space:nowrap}
+@keyframes nyPulse{0%,100%{box-shadow:0 4px 14px rgba(141,48,55,.3);transform:none}50%{box-shadow:0 4px 22px rgba(232,177,60,.55);transform:translateY(-1px)}}
+.mq-group .ny-mq{display:inline-flex;align-items:center;gap:8px;padding:5px 14px;border-radius:999px;background:linear-gradient(135deg,#8d3037,#5d1b20);color:#ffe9a8 !important;letter-spacing:.11em !important;box-shadow:0 4px 16px rgba(141,48,55,.35)}
+.ny-post{display:none}
+.ny-2027 .ny-pre{display:none !important}
+.ny-2027 .ny-post{display:inline !important}
+.ny-2027 .countdown,.ny-2027 .sn-mini,.ny-2027 .sn-progress,.ny-2027 .ny-timer{display:none !important}
+.ny-2027 .ny-mq.ny-post{display:inline-flex !important}
+.ny-2027 .season-note{grid-template-columns:1fr !important}
+.ny-2027 .ny-bar{background:linear-gradient(115deg,#8d3037,#4d2110 48%,#8a5c10);border-color:rgba(255,224,142,.65);box-shadow:0 12px 38px rgba(232,177,60,.3),inset 0 1px 0 rgba(255,232,180,.3)}
+
+/* Gece yarısı kutlama katmanı */
+#ny-overlay{position:fixed;inset:0;z-index:900;display:none;align-items:center;justify-content:center;padding:24px;background:radial-gradient(900px 600px at 50% 32%,rgba(68,28,22,.97),rgba(10,7,6,.99) 72%);color:#fff;text-align:center;overflow:hidden}
+#ny-overlay.show{display:flex;animation:nyFadeIn .55s ease both}
+@keyframes nyFadeIn{from{opacity:0}to{opacity:1}}
+#ny-fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.ny-card{position:relative;z-index:1;max-width:650px;width:100%;padding:clamp(24px,5vw,44px) clamp(18px,4vw,36px);border-radius:26px;border:1px solid rgba(232,177,60,.48);background:linear-gradient(160deg,rgba(48,29,17,.86),rgba(20,13,9,.92));box-shadow:0 30px 90px rgba(0,0,0,.6),0 0 80px rgba(232,177,60,.18);backdrop-filter:blur(6px)}
+.ny-eyebrow{font-size:11px;font-weight:900;letter-spacing:.26em;color:#ffe08e;text-transform:uppercase;margin-bottom:10px}
+.ny-year{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(76px,14vw,136px);font-weight:700;line-height:.88;background:linear-gradient(180deg,#fff8df,#e8b13c 55%,#fff0b3);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 24px rgba(232,177,60,.38));animation:nyYearPop 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes nyYearPop{0%{opacity:0;transform:scale(.78) translateY(24px)}100%{opacity:1;transform:none}}
+.ny-title{margin-top:8px;font-size:clamp(22px,4vw,36px);font-weight:900;letter-spacing:.15em;text-transform:uppercase;color:#fff5df;animation:nyRise .8s .15s ease both}
+@keyframes nyRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.ny-sub{margin:16px auto 24px;max-width:480px;font-size:clamp(14px,2vw,16px);line-height:1.65;color:#e8dcc8}
+.ny-sub b{color:#ffe08e}
+.ny-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.ny-cta{display:inline-flex;align-items:center;justify-content:center;padding:13px 24px;border-radius:999px;background:linear-gradient(135deg,#fff0b3,#e8b13c 55%,#f6dd8c);color:#241b07;font-weight:900;font-size:12px;letter-spacing:.12em;text-decoration:none;box-shadow:0 10px 28px rgba(232,177,60,.38);animation:nyPulse 2.4s ease-in-out infinite}
+.ny-close{display:inline-flex;align-items:center;justify-content:center;padding:13px 20px;border-radius:999px;border:1px solid rgba(255,220,150,.4);background:transparent;color:#f4e2c4;font-size:11px;font-weight:800;letter-spacing:.12em;cursor:pointer}
+@media (max-width:640px){.ny-bar{padding:10px 12px}.ny-bar-l{font-size:11px}.ny-timer{font-size:10px}.ny-bar-l b{white-space:normal}.sn-main p .ny-price{margin-bottom:4px}}
+@media (prefers-reduced-motion:reduce){#ny-sky,#ny-fx{display:none}.ny-bar::before,.ny-ico,.ny-price,.ny-year,.ny-title,.ny-cta,.ny-stars i{animation:none}.ny-stars i{opacity:.8}}
+</style>
 </head>
 <body>
 <div id="loader"><img src="images/logo.png" alt="Ceyhun Fotoğrafçılık" style="height:clamp(58px,9vw,84px);display:block"></div>
@@ -503,14 +558,20 @@ html::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#8a7350,#c8a25e)
 
 <!-- ============ HERO: EDITORYAL SPLIT ============ -->
 <section class="hero">
+  <canvas id="ny-sky" aria-hidden="true"></canvas>
   <div class="sparkles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="wrap">
     <div class="hero-copy">
       <div class="eyebrow hero-kicker" style="color:var(--gold2)">Diyarbakır · 13+ Yıl Deneyim</div>
       <div class="season-flag reveal" role="note">
         <span class="flag-star" aria-hidden="true">✦</span>
-        <span class="flag-main">2026 SON FIRSATLARI</span>
+        <span class="flag-main"><span class="ny-pre">2026 SON FIRSATLARI</span><span class="ny-post">2027 YENİ SEZON</span></span>
         <span class="flag-chip"><span class="flag-dot" aria-hidden="true"></span><span data-cd-phrase>SON 10 GÜN KALDI</span></span>
+      </div>
+      <div class="ny-bar reveal" data-d="1" role="note">
+        <div class="ny-stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="ny-bar-l"><span class="ny-ico" aria-hidden="true">🎆</span><span data-ny-bar-title><b>2027 GİRİŞİNDE FİYATLAR GÜNCELLENECEK</b> · 2026 fiyatlarından son fırsat</span></div>
+        <div class="ny-timer" aria-label="Yeni yıla kalan süre"><span>YENİ YILA</span> <b data-ny-box="d">8</b><small>g</small> <b data-ny-box="h">00</b>:<b data-ny-box="m">00</b>:<b data-ny-box="s">00</b></div>
       </div>
       <div class="countdown reveal" data-d="1" role="timer" aria-live="off" aria-label="2026 son fırsatları kampanyasının bitişine kalan süre">
         <div class="cd-head">
@@ -529,7 +590,7 @@ html::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#8a7350,#c8a25e)
         <div class="cd-progress" aria-hidden="true"><i data-cd-progress></i></div>
       </div>
       <h1 class="reveal">Bir aşkın hikâyesini <em>zamanla</em> kadraja aldık.</h1>
-      <p class="lead reveal" data-d="1">Düğün, nişan, gelin-damat ve dış çekimde doğal, samimi ve zamansız kareler. Albümünü 2026 fiyatıyla ayırt — <b>2027'de fiyatlar güncellenecek.</b> <span class="lead-urgent"><b data-cd-phrase>SON 10 GÜN KALDI</b></span></p>
+      <p class="lead reveal" data-d="1"><span class="ny-pre">Düğün, nişan, gelin-damat ve dış çekimde doğal, samimi ve zamansız kareler. Albümünü 2026 fiyatıyla ayırt — <b>2027'de fiyatlar güncellenecek.</b> <span class="lead-urgent"><b data-cd-phrase>SON 10 GÜN KALDI</b></span></span><span class="ny-post">Düğün, nişan, gelin-damat ve dış çekimde doğal, samimi ve zamansız kareler. <b>2027 yeni sezon fiyatları yayında</b> — yeni dönem randevunu şimdi ayırt. <span class="lead-urgent"><b data-cd-phrase>2027 FİYATLARI GÜNCELENDİ</b></span></span></p>
       <div class="hero-actions reveal" data-d="1">
         <a class="btn btn-gold" href="#randevu">RANDEVU AL</a>
         <a class="btn btn-ghost" href="#paketler">PAKETLERİ İNCELE</a>
@@ -546,7 +607,7 @@ html::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#8a7350,#c8a25e)
       <figure class="hv-small reveal" data-d="1"><img src="images/13.jpg" alt="Gelin ve damat doğal karesi" loading="lazy"></figure>
       <a class="hv-card reveal" data-d="2" href="#randevu">
         <span class="t">Tarihini ayırt</span>
-        <span class="s"><b data-cd-phrase>SON 10 GÜN KALDI</b> · 2026 fiyatıyla · albüm ve kanvas dahil</span>
+        <span class="s"><span class="ny-pre"><b data-cd-phrase>SON 10 GÜN KALDI</b> · 2026 fiyatıyla · albüm ve kanvas dahil</span><span class="ny-post"><b data-cd-phrase>2027 FİYATLARI GÜNCELENDİ</b> · yeni sezon · albüm ve kanvas dahil</span></span>
         <span class="cta">RANDEVU AL →</span>
       </a>
     </div>
@@ -558,8 +619,8 @@ html::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#8a7350,#c8a25e)
 <div class="ticker" aria-hidden="true">
   <div class="mq">
     <div class="mq-track">
-      <div class="mq-group"><span class="mq-hot"><span class="flag-dot" aria-hidden="true"></span><b data-cd-phrase>SON 10 GÜN KALDI</b></span><em aria-hidden="true">✦</em><span>2026 SON FIRSATLARI</span><em aria-hidden="true">✦</em><span>SON FIRSATLAR İÇİN GERİ SAYIM BAŞLADI</span><em aria-hidden="true">✦</em><span>2027'DE FİYATLAR GÜNCELLENECEK</span><em aria-hidden="true">✦</em><span>2026 FİYATLARI 31 ARALIK'A KADAR</span><em aria-hidden="true">✦</em><span>ALBÜMİNİ BU FİYATLA AYIRT</span><em aria-hidden="true">✦</em><span>KANVAS TABLO + AİLE ALBÜMÜ DAHİL</span><em aria-hidden="true">✦</em><span>RANDEVUNU ŞİMDİ AYIRT</span><em aria-hidden="true">✦</em><span>HEMEN ARA · 0552 236 98 28</span><em aria-hidden="true">✦</em></div>
-      <div class="mq-group"><span class="mq-hot"><span class="flag-dot" aria-hidden="true"></span><b data-cd-phrase>SON 10 GÜN KALDI</b></span><em aria-hidden="true">✦</em><span>2026 SON FIRSATLARI</span><em aria-hidden="true">✦</em><span>SON FIRSATLAR İÇİN GERİ SAYIM BAŞLADI</span><em aria-hidden="true">✦</em><span>2027'DE FİYATLAR GÜNCELLENECEK</span><em aria-hidden="true">✦</em><span>2026 FİYATLARI 31 ARALIK'A KADAR</span><em aria-hidden="true">✦</em><span>ALBÜMİNİ BU FİYATLA AYIRT</span><em aria-hidden="true">✦</em><span>KANVAS TABLO + AİLE ALBÜMÜ DAHİL</span><em aria-hidden="true">✦</em><span>RANDEVUNU ŞİMDİ AYIRT</span><em aria-hidden="true">✦</em><span>HEMEN ARA · 0552 236 98 28</span><em aria-hidden="true">✦</em></div>
+      <div class="mq-group"><span class="mq-hot"><span class="flag-dot" aria-hidden="true"></span><b data-cd-phrase>SON 10 GÜN KALDI</b></span><em aria-hidden="true">✦</em><span class="ny-pre">2026 SON FIRSATLARI</span><span class="ny-post">2027 YENİ FİYAT DÖNEMİ</span><em aria-hidden="true">✦</em><span class="ny-pre">SON FIRSATLAR İÇİN GERİ SAYIM BAŞLADI</span><span class="ny-post">2027 YENİ SEZON BAŞLADI</span><em aria-hidden="true">✦</em><span class="ny-mq ny-pre">🎆 2027 GİRİŞİNDE FİYATLAR GÜNCELLENECEK</span><span class="ny-mq ny-post">🎆 2027 FİYATLARI GÜNCELENDİ · YENİ SEZON</span><em aria-hidden="true">✦</em><span class="ny-pre">2026 FİYATLARI 31 ARALIK'A KADAR</span><span class="ny-post">2027 GÜNCEL FİYATLAR YAYINDA</span><em aria-hidden="true">✦</em><span>ALBÜMİNİ BU FİYATLA AYIRT</span><em aria-hidden="true">✦</em><span>KANVAS TABLO + AİLE ALBÜMÜ DAHİL</span><em aria-hidden="true">✦</em><span>MUTLU YENİ YIL 2027 ✦ YENİ SEZON</span><em aria-hidden="true">✦</em><span>RANDEVUNU ŞİMDİ AYIRT</span><em aria-hidden="true">✦</em><span>HEMEN ARA · 0552 236 98 28</span><em aria-hidden="true">✦</em></div>
+      <div class="mq-group"><span class="mq-hot"><span class="flag-dot" aria-hidden="true"></span><b data-cd-phrase>SON 10 GÜN KALDI</b></span><em aria-hidden="true">✦</em><span class="ny-pre">2026 SON FIRSATLARI</span><span class="ny-post">2027 YENİ FİYAT DÖNEMİ</span><em aria-hidden="true">✦</em><span class="ny-pre">SON FIRSATLAR İÇİN GERİ SAYIM BAŞLADI</span><span class="ny-post">2027 YENİ SEZON BAŞLADI</span><em aria-hidden="true">✦</em><span class="ny-mq ny-pre">🎆 2027 GİRİŞİNDE FİYATLAR GÜNCELLENECEK</span><span class="ny-mq ny-post">🎆 2027 FİYATLARI GÜNCELENDİ · YENİ SEZON</span><em aria-hidden="true">✦</em><span class="ny-pre">2026 FİYATLARI 31 ARALIK'A KADAR</span><span class="ny-post">2027 GÜNCEL FİYATLAR YAYINDA</span><em aria-hidden="true">✦</em><span>ALBÜMİNİ BU FİYATLA AYIRT</span><em aria-hidden="true">✦</em><span>KANVAS TABLO + AİLE ALBÜMÜ DAHİL</span><em aria-hidden="true">✦</em><span>MUTLU YENİ YIL 2027 ✦ YENİ SEZON</span><em aria-hidden="true">✦</em><span>RANDEVUNU ŞİMDİ AYIRT</span><em aria-hidden="true">✦</em><span>HEMEN ARA · 0552 236 98 28</span><em aria-hidden="true">✦</em></div>
     </div>
   </div>
 </div>
@@ -600,7 +661,7 @@ html::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#8a7350,#c8a25e)
     <div class="season-note reveal">
       <div class="sn-main">
         <span class="sn-pill">✦ SON FIRSAT</span>
-        <p><b>2026 SON FIRSATLARI:</b> Büyük albüm ve kanvas tablo dahil bu fiyatlar 2027'de güncellenecek — <b class="sn-red" data-cd-phrase>SON 10 GÜN KALDI</b>, son fırsatları kaçırma!</p>
+        <p><span class="ny-pre"><span class="ny-price">📈 2027 GİRİŞİNDE FİYAT GÜNCELLEMESİ</span> <b>2026 SON FIRSATLARI:</b> Büyük albüm ve kanvas tablo dahil bu fiyatlar 2027'de güncellenecek — <b class="sn-red" data-cd-phrase>SON 10 GÜN KALDI</b>, son fırsatları kaçırma!</span><span class="ny-post"><span class="ny-price">🎆 MUTLU YENİ YIL 2027</span> <b>2027 YENİ SEZON:</b> Fiyatlar 1 Ocak 2027 itibarıyla güncellendi. Yeni dönem için randevunu şimdi ayırt — <b class="sn-red" data-cd-phrase>2027 FİYATLARI GÜNCELENDİ</b>.</span></p>
       </div>
       <div class="sn-mini" aria-hidden="true">
         <span class="sn-mini-label">Kalan süre</span>
@@ -613,7 +674,7 @@ html::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#8a7350,#c8a25e)
       <article class="package reveal">
         <div class="pkg-media"><img src="images/01.jpg" alt="Nişan ve söz çekimi" loading="lazy"><span class="cap">Söz & Nişan · Özel anlar</span></div>
         <div class="pkg-body">
-          <div class="pkg-tag">2026 Fırsatı · <span class="pk-hot" data-cd-short>SON 10 GÜN</span></div>
+          <div class="pkg-tag"><span class="ny-pre">2026 Fırsatı · <span class="pk-hot" data-cd-short>SON 10 GÜN</span></span><span class="ny-post">2027 Yeni Sezon · <span class="pk-hot" data-cd-short>YENİ FİYAT</span></span></div>
           <h3>Nişan Zarafeti</h3>
           <p class="pkg-desc">Söz ve nişan gününüzün en özel detayları, zarif ve doğal karelerle.</p>
           <div class="price">11.999 ₺</div>
@@ -625,14 +686,14 @@ html::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#8a7350,#c8a25e)
       </article>
 
       <article class="package featured reveal" data-d="1">
-        <div class="ribbon"><span data-cd-short>SON 10 GÜN</span> · 2026 Fiyatı</div>
+        <div class="ribbon"><span class="ny-pre"><span data-cd-short>SON 10 GÜN</span> · 2026 Fiyatı</span><span class="ny-post"><span data-cd-short>YENİ FİYAT</span> · 2027 Sezonu</span></div>
         <div class="pkg-media duo">
           <img src="images/02.jpg" alt="Düğün Premium çekimi" loading="lazy">
           <img src="images/03.jpg" alt="Gelin-damat dış çekimi" loading="lazy">
           <span class="cap">Gelin & Damat · Premium</span>
         </div>
         <div class="pkg-body">
-          <div class="pkg-tag">En Çok Tercih · <span class="pk-hot" data-cd-short>SON 10 GÜN</span></div>
+          <div class="pkg-tag"><span class="ny-pre">En Çok Tercih · <span class="pk-hot" data-cd-short>SON 10 GÜN</span></span><span class="ny-post">En Çok Tercih · <span class="pk-hot" data-cd-short>YENİ FİYAT</span></span></div>
           <h3>Düğün Premium</h3>
           <p class="pkg-desc">Çekimden albüme kadar düğün hikâyenizi tek pakette birleştirin.</p>
           <div class="price">15.999 ₺</div>
@@ -646,7 +707,7 @@ html::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#8a7350,#c8a25e)
       <article class="package reveal" data-d="2">
         <div class="pkg-media"><img src="images/04.jpg" alt="Kapsamlı düğün çekimi" loading="lazy"><span class="cap">Düğünün tüm hikâyesi</span></div>
         <div class="pkg-body">
-          <div class="pkg-tag">2026 Fırsatı · <span class="pk-hot" data-cd-short>SON 10 GÜN</span></div>
+          <div class="pkg-tag"><span class="ny-pre">2026 Fırsatı · <span class="pk-hot" data-cd-short>SON 10 GÜN</span></span><span class="ny-post">2027 Yeni Sezon · <span class="pk-hot" data-cd-short>YENİ FİYAT</span></span></div>
           <h3>Kapsamlı Düğün</h3>
           <p class="pkg-desc">Düğününüzün hikâyesini tüm özel anlarıyla ölümsüzleştiren kapsamlı deneyim.</p>
           <div class="price">20.000 ₺</div>
@@ -1052,7 +1113,7 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
     for (const b of boxes) setBox(b, b.k === 'd' ? String(d) : pad(b.k === 'h' ? h : b.k === 'm' ? m : s));
 
     let phrase, short;
-    if (over) { phrase = 'KAMPANYA SONA ERDİ'; short = 'SÜRE DOLDU'; }
+    if (over) { phrase = '2027 FİYATLARI GÜNCELENDİ'; short = 'YENİ FİYAT'; }
     else if (left < 3600000) { phrase = 'SON DAKİKALAR!'; short = 'SON DAKİKA'; }
     else if (left < 86400000) { phrase = 'SON SAATLER!'; short = 'SON SAATLER'; }
     else { const dl = Math.ceil(left / 86400000); phrase = 'SON ' + dl + ' GÜN KALDI'; short = 'SON ' + dl + ' GÜN'; }
@@ -1357,6 +1418,158 @@ document.getElementById('feedbackForm')?.addEventListener('submit', async e => {
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape'){ closeModal(); if (purchaseModal.classList.contains('active')) closePurchaseForm(); mobmenu.classList.remove('open'); }
 });
+</script>
+<div id="ny-overlay" role="dialog" aria-modal="true" aria-label="Mutlu Yeni Yıl 2027">
+  <canvas id="ny-fx" aria-hidden="true"></canvas>
+  <div class="ny-card">
+    <div class="ny-eyebrow">✦ 2026 → 2027 ✦</div>
+    <div class="ny-year">2027</div>
+    <div class="ny-title">MUTLU YENİ YIL!</div>
+    <p class="ny-sub">Yeni yıl, yeni fırsatlar… <b>2027 fiyatları güncellendi.</b><br>Yeni sezon randevuları için şimdi bizimle iletişime geçin.</p>
+    <div class="ny-actions">
+      <a class="ny-cta" href="#randevu" id="ny-cta">RANDEVU AL →</a>
+      <button class="ny-close" id="ny-close" type="button">KUTLAMAYI KAPAT</button>
+    </div>
+  </div>
+</div>
+<script id="newyear-2027">
+/* ====== 2027 YILBAŞI · CANLI SAYAÇ, HAVAI FİŞEK, FİYAT GÜNCELLEMESİ ====== */
+(function () {
+  const NY_MS = Date.UTC(2027, 0, 1, 0, 0, 0) - 3 * 3600000; // 1 Ocak 2027 00:00 TRT
+  const reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const pad = n => String(Math.max(0, n)).padStart(2, '0');
+  const $$ = sel => Array.from(document.querySelectorAll(sel));
+  const KEY = 'cs_ny2027_shown';
+  const seen = () => { try { return sessionStorage.getItem(KEY) === '1'; } catch (e) { return false; } };
+  const mark = () => { try { sessionStorage.setItem(KEY, '1'); } catch (e) {} };
+
+  function applyYearState() {
+    const isNew = Date.now() >= NY_MS;
+    document.documentElement.classList.toggle('ny-2027', isNew);
+    const title = document.querySelector('[data-ny-bar-title]');
+    if (title) title.innerHTML = isNew
+      ? '<b>MUTLU YENİ YIL 2027</b> · Fiyatlar güncellendi, yeni sezon randevuları açık'
+      : '<b>2027 GİRİŞİNDE FİYATLAR GÜNCELLENECEK</b> · 2026 fiyatlarından son fırsat';
+  }
+
+  const nyBoxes = $$('[data-ny-box]').map(el => ({ el, k: el.getAttribute('data-ny-box'), last: el.textContent }));
+  let celebrated = false;
+  function updateNy() {
+    applyYearState();
+    const left = Math.max(0, NY_MS - Date.now());
+    const secs = Math.floor(left / 1000);
+    const vals = { d: String(Math.floor(secs / 86400)), h: pad(Math.floor((secs % 86400) / 3600)), m: pad(Math.floor((secs % 3600) / 60)), s: pad(secs % 60) };
+    for (const b of nyBoxes) {
+      if (b.last === vals[b.k]) continue;
+      b.last = vals[b.k]; b.el.textContent = vals[b.k];
+      if (!reduce) { b.el.classList.remove('tick'); void b.el.offsetWidth; b.el.classList.add('tick'); }
+    }
+    if (Date.now() >= NY_MS && !celebrated && !seen()) { celebrated = true; mark(); showOverlay(); }
+  }
+
+  const COLORS = ['#ffe9a8', '#e8b13c', '#fff6d8', '#f2b8a2', '#d97b76', '#f7f3ed'];
+  function makeFX(canvas, opts) {
+    if (!canvas || reduce) return null;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return null;
+    const overlay = !!opts.overlay;
+    let W = 0, H = 0, dpr = 1, particles = [], confetti = [], raf = 0, last = 0, nextBurst = 0, visible = true;
+    function resize() {
+      const r = canvas.getBoundingClientRect();
+      dpr = Math.min(1.5, window.devicePixelRatio || 1);
+      W = r.width; H = r.height;
+      canvas.width = Math.max(1, Math.round(W * dpr));
+      canvas.height = Math.max(1, Math.round(H * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    function spawnConfetti(n) {
+      for (let i = 0; i < n; i++) confetti.push({
+        x: Math.random() * W, y: -10 - Math.random() * H * .45,
+        vx: (Math.random() - .5) * .7, vy: .45 + Math.random() * .95,
+        w: 3 + Math.random() * 4, h: 5 + Math.random() * 8,
+        rot: Math.random() * 6.28, vr: (Math.random() - .5) * .08,
+        col: COLORS[(Math.random() * COLORS.length) | 0], alpha: overlay ? .9 : .5
+      });
+    }
+    function burst(x, y, power) {
+      const n = overlay ? (76 + Math.random() * 26) : (34 + Math.random() * 14);
+      const col = COLORS[(Math.random() * COLORS.length) | 0];
+      for (let i = 0; i < n; i++) {
+        const a = (Math.PI * 2 * i) / n + Math.random() * .2;
+        const sp = (.7 + Math.random() * 2.6) * power;
+        particles.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 1,
+          decay: .008 + Math.random() * .009, size: 1 + Math.random() * 1.9,
+          col: Math.random() < .75 ? col : COLORS[(Math.random() * COLORS.length) | 0] });
+      }
+    }
+    function tick(t) {
+      if (!visible || document.hidden) { raf = 0; return; }
+      ctx.clearRect(0, 0, W, H);
+      const step = Math.min(2.2, (t - last) / 16.67 || 1); last = t;
+      if (t > nextBurst) {
+        nextBurst = t + (overlay ? 460 + Math.random() * 380 : 2700 + Math.random() * 1900);
+        burst(W * (.12 + Math.random() * .76), H * (overlay ? .14 + Math.random() * .36 : .08 + Math.random() * .26), overlay ? 1.35 : .78);
+        if (overlay) burst(W * (.2 + Math.random() * .6), H * (.2 + Math.random() * .28), 1.05);
+      }
+      for (let i = confetti.length - 1; i >= 0; i--) {
+        const c = confetti[i];
+        c.x += c.vx * step + Math.sin((t + i * 97) / 700) * .25; c.y += c.vy * step; c.rot += c.vr * step;
+        ctx.save(); ctx.globalAlpha = c.alpha; ctx.translate(c.x, c.y); ctx.rotate(c.rot);
+        ctx.fillStyle = c.col; ctx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h); ctx.restore();
+        if (c.y > H + 20) confetti.splice(i, 1);
+      }
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.vy += .035 * step; p.vx *= .992; p.vy *= .992; p.x += p.vx * step; p.y += p.vy * step; p.life -= p.decay * step;
+        if (p.life <= 0) { particles.splice(i, 1); continue; }
+        ctx.globalAlpha = Math.max(0, p.life); ctx.fillStyle = p.col;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, 6.283); ctx.fill();
+        ctx.globalAlpha = p.life * .25;
+        ctx.beginPath(); ctx.arc(p.x - p.vx * 2, p.y - p.vy * 2, p.size * .7, 0, 6.283); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      if (confetti.length < (overlay ? 90 : 30)) spawnConfetti(overlay ? 3 : 1);
+      if (particles.length > 400) particles.splice(0, particles.length - 400);
+      raf = requestAnimationFrame(tick);
+    }
+    function start() { if (!raf && visible && !document.hidden) { last = performance.now(); nextBurst = last + 250; raf = requestAnimationFrame(tick); } }
+    function stop() { visible = false; if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+    function resume() { visible = true; resize(); start(); }
+    window.addEventListener('resize', resize);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) { if (raf) { cancelAnimationFrame(raf); raf = 0; } } else start(); });
+    if (!overlay && 'IntersectionObserver' in window) {
+      new IntersectionObserver(es => { es[0].isIntersecting ? resume() : stop(); }, { threshold: .02 }).observe(canvas);
+    }
+    resize(); spawnConfetti(overlay ? 70 : 22); start();
+    return { stop };
+  }
+
+  let overlayFX = null;
+  function hideOverlay() {
+    const ov = document.getElementById('ny-overlay');
+    if (!ov) return;
+    ov.classList.remove('show');
+    if (overlayFX) { overlayFX.stop(); overlayFX = null; }
+  }
+  function showOverlay() {
+    const ov = document.getElementById('ny-overlay');
+    if (!ov || ov.classList.contains('show')) return;
+    ov.classList.add('show');
+    document.getElementById('ny-close')?.addEventListener('click', hideOverlay);
+    document.getElementById('ny-cta')?.addEventListener('click', hideOverlay);
+    ov.addEventListener('click', e => { if (e.target === ov) hideOverlay(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') hideOverlay(); }, { once: true });
+    overlayFX = makeFX(document.getElementById('ny-fx'), { overlay: true });
+    if (!reduce) setTimeout(hideOverlay, 16000);
+  }
+
+  makeFX(document.getElementById('ny-sky'), { overlay: false });
+  updateNy();
+  setInterval(updateNy, 1000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) updateNy(); });
+  // Demo / önizleme: ?ny=demo ile kutlama ekranı hemen görülebilir
+  if (/[?&]ny=demo\b/.test(location.search)) showOverlay();
+})();
 </script>
 </body>
 </html>
