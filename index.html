@@ -524,8 +524,22 @@ html::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#8a7350,#c8a25e)
 @media (max-width:640px){.ny-bar{padding:10px 12px}.ny-bar-l{font-size:11px}.ny-timer{font-size:10px}.ny-bar-l b{white-space:normal}.sn-main p .ny-price{margin-bottom:4px}}
 @media (prefers-reduced-motion:reduce){#ny-sky,#ny-fx{display:none}.ny-bar::before,.ny-ico,.ny-price,.ny-year,.ny-title,.ny-cta,.ny-stars i{animation:none}.ny-stars i{opacity:.8}}
 </style>
+<style id="backdrop-style">
+/* ===== SAYFA ARKA PLANI: BÜYÜK FOTOĞRAF, DÜŞÜK OPACLİK ===== */
+#page-backdrop{position:fixed;inset:0;z-index:0;pointer-events:none;background:url('images/01.jpg') center center/cover no-repeat;opacity:.22;filter:sepia(.14) saturate(.92);transform:scale(1.04);animation:backdropDrift 34s ease-in-out infinite alternate;will-change:transform}
+@keyframes backdropDrift{0%{transform:scale(1.04) translate3d(0,0,0)}100%{transform:scale(1.1) translate3d(-1.5%,-1%,0)}}
+main,.ticker,footer{position:relative;z-index:1}
+.sec-light{background:rgba(247,243,237,.70) !important}
+.sec-dark{background:rgba(23,18,16,.74) !important}
+.hero{background:rgba(23,18,16,.76) !important}
+.trust{background:rgba(23,18,16,.78) !important}
+.ticker{background:linear-gradient(90deg,rgba(22,16,10,.86),rgba(38,27,12,.86) 50%,rgba(22,16,10,.86))}
+footer{background:rgba(18,14,11,.82) !important}
+@media (prefers-reduced-motion:reduce){#page-backdrop{animation:none;transform:none}}
+</style>
 </head>
 <body>
+<div id="page-backdrop" aria-hidden="true"></div>
 <div id="loader"><img src="images/logo.png" alt="Ceyhun Fotoğrafçılık" style="height:clamp(58px,9vw,84px);display:block"></div>
 
 <a class="skip-link" href="#top">İçeriğe atla</a>
