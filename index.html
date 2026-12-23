@@ -65,7 +65,6 @@
     { "@type": "Question", "name": "Rezervasyon nasıl işliyor?", "acceptedAnswer": { "@type": "Answer", "text": "Paketinizin altındaki düğmeyle ya da WhatsApp'tan talebinizi iletirsiniz; uygunluğu teyit ederiz. Tarih ve fiyat, kaporanız alındıktan sonra kesinleşir." } },
     { "@type": "Question", "name": "Fotoğraflar nasıl teslim edilir?", "acceptedAnswer": { "@type": "Answer", "text": "Nişan ve düğün paketlerinde dijital teslim vardır; önizleme kareler kısa sürede gelir. Albüm ve kanvas tablolar, seçim sonrası özenle hazırlanıp teslim edilir." } },
     { "@type": "Question", "name": "Çekim yerini kendim mi seçeceğim?", "acceptedAnswer": { "@type": "Answer", "text": "Dilerseniz siz seçin, dilerseniz birlikte belirleyelim. Bismil Çekim Platosu, Pandora Çekim Platosu ve il dışı mekânlar için size özel önerilerimiz vardır." } },
-    { "@type": "Question", "name": "Videografi de çağırabilir miyiz?", "acceptedAnswer": { "@type": "Answer", "text": "Videografi ayrı bir ek hizmettir. Dış Çekim Klibi (+7.500 ₺) ve Salon Çekimi (+7.500 ₺) rezervasyon formunda talep edilebilir." } },
     { "@type": "Question", "name": "Ödeme nasıl yapılıyor?", "acceptedAnswer": { "@type": "Answer", "text": "Nakit, havale ve kredi kartı seçenekleri vardır. Kredi kartı ve taksit seçenekleri için WhatsApp üzerinden iletişime geçebilirsiniz." } }
   ]
 }
@@ -895,7 +894,6 @@ footer{background:rgba(18,14,11,.82) !important}
       <details><summary>Rezervasyon nasıl işliyor?</summary><p>Paketinizin altındaki düğmeyle ya da WhatsApp'tan talebinizi iletirsiniz; uygunluğu teyit ederiz. Tarih ve fiyat, kaporanız alındıktan sonra kesinleşir.</p></details>
       <details><summary>Fotoğraflar nasıl teslim edilir?</summary><p>Nişan ve düğün paketlerinde dijital teslim vardır; önizleme kareler kısa sürede gelir. Albüm ve kanvas tablolar, seçim sonrası özenle hazırlanıp teslim edilir.</p></details>
       <details><summary>Çekim yerini kendim mi seçeceğim?</summary><p>Dilerseniz siz seçin, dilerseniz birlikte belirleyelim. Bismil Çekim Platosu, Pandora Çekim Platosu ve il dışı mekânlar için size özel önerilerimiz vardır.</p></details>
-      <details><summary>Videografi de çağırabilir miyiz?</summary><p>Videografi ayrı bir ek hizmettir. Dış Çekim Klibi (+7.500 ₺) ve Salon Çekimi (+7.500 ₺) rezervasyon formunda talep edilebilir.</p></details>
       <details><summary>Ödeme nasıl yapılıyor?</summary><p>Nakit, havale ve kredi kartı seçenekleri vardır. Kredi kartı ve taksit seçenekleri için WhatsApp üzerinden iletişime geçebilirsiniz.</p></details>
     </div>
   </div>
@@ -953,7 +951,7 @@ footer{background:rgba(18,14,11,.82) !important}
     <img src="images/logo.png" alt="Ceyhun Fotoğrafçılık" style="height:42px;display:block;margin:0 auto 12px;filter:brightness(0)">
     <div class="eyebrow">Rezervasyon talebi</div>
     <h2 id="purchaseTitle" style="font-size:40px;margin:8px 0">Paketinizi ayırtın</h2>
-    <p class="muted" style="font-size:12px;padding-right:30px">Bilgilerinizi doldurun. Talebiniz WhatsApp üzerinden iletilmek üzere hazırlanacaktır.</p>
+    <p class="muted" style="font-size:12px;padding-right:30px">Birkaç bilgiyi doldurun, talebiniz doğrudan WhatsApp'a hazırlansın.</p>
     <div style="display:flex;justify-content:space-between;align-items:center;gap:14px;background:#efe4d3;border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:16px 0 20px">
       <span id="purchasePackageName" style="font-weight:800;font-size:13px">Paket</span>
       <strong id="purchasePackagePrice" style="font-size:26px;color:var(--red)">Fiyat</strong>
@@ -963,84 +961,42 @@ footer{background:rgba(18,14,11,.82) !important}
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
         <div class="buy-f"><label for="brideName">GELİN ADI SOYADI *</label><input id="brideName" required autocomplete="name" placeholder="Gelin adı soyadı"></div>
         <div class="buy-f"><label for="groomName">DAMAT ADI SOYADI *</label><input id="groomName" required placeholder="Damat adı soyadı"></div>
-        <div class="buy-f"><label for="bridePhone">1. TELEFON NUMARASI *</label><input id="bridePhone" type="tel" required autocomplete="tel" placeholder="05XX XXX XX XX"></div>
-        <div class="buy-f"><label for="groomPhone">2. TELEFON NUMARASI *</label><input id="groomPhone" type="tel" required placeholder="05XX XXX XX XX"></div>
-        <div class="buy-f"><label for="eventType">ÇEKİM TÜRÜ *</label>
-          <select id="eventType" required>
-            <option value="">Çekim türünü seçin</option>
-            <option>Kına - Düğün</option><option>Düğün - Dış Çekim</option><option>Nişan - Dış Çekim</option>
-            <option>Kına - Düğün - Dış Çekim</option><option>Dış Çekim + Salon Çekimi</option>
-            <option>Düğün + Dış Çekim + Salon Çekimi</option><option>Kına - Düğün + Salon Çekimi</option>
-            <option>Nişan + Dış Çekim + Salon Çekimi</option><option>Düğün Salonu Çekimi</option>
-            <option>Sadece Dış Çekim</option><option>Diğer / Özel Çekim</option>
-          </select>
-        </div>
-        <div class="buy-f"><label for="shootDate">1. TARİH (İLK ÇEKİM GÜNÜ) *</label><input id="shootDate" type="date" required></div>
-        <div style="grid-column:1/-1;background:#f8f3ec;border:1px dashed var(--line);border-radius:10px;padding:12px">
-          <label style="display:flex;align-items:flex-start;gap:9px;font-size:12px;cursor:pointer"><input type="checkbox" id="secondDateToggle" style="margin-top:2px">İkinci tarih ekleyeceğim (ör. kına 10'unda, düğün 11'inde)</label>
-          <div id="secondDateWrap" style="display:none;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px">
-            <div class="buy-f"><label for="shootDate2">2. TARİH *</label><input id="shootDate2" type="date"></div>
-            <div class="buy-f"><label for="shootDate2Label">2. TARİH NEYİ? *</label>
-              <select id="shootDate2Label">
-                <option value="">2. tarihin ne olduğunu seçin</option>
-                <option value="Kına Gecesi">Kına Gecesi</option>
-                <option value="Nişan">Nişan</option>
-                <option value="Düğün">Düğün</option>
-                <option value="Dış Çekim">Dış Çekim</option>
-                <option value="Salon Çekimi">Salon Çekimi</option>
-                <option value="Diğer">Diğer</option>
-              </select>
-            </div>
-          </div>
-        </div>
-        <div class="buy-f" style="grid-column:1/-1"><label for="shootLocation">ÇEKİM YERİ *</label>
-          <select id="shootLocation" required>
-            <option value="">Çekim yerini seçin</option>
-            <option>Bismil Çekim Platosu</option><option>Diyarbakır Pandora Çekim Platosu</option>
-            <option>Diyarbakır dış çekim alanları</option><option>Bismil dış çekim alanları</option>
-            <option>Düğün salonu / organizasyon mekânı</option><option value="other">Kendi belirlediğim mekân / Diğer</option>
-          </select>
-        </div>
-        <div class="buy-f" id="otherLocationWrap" hidden style="grid-column:1/-1"><label for="otherLocation">MEKÂN ADI VEYA ADRESİ *</label><input id="otherLocation" placeholder="Mekân adı, adres veya konum"></div>
-        <div class="buy-f" style="grid-column:1/-1"><label for="venueAddress">AÇIK ADRES / BULUŞMA NOKTASI (İSTEĞE BAĞLI)</label><input id="venueAddress" placeholder="Adres veya konum bilgisi"></div>
+        <div class="buy-f"><label for="bridePhone">1. TELEFON *</label><input id="bridePhone" type="tel" required autocomplete="tel" placeholder="05XX XXX XX XX"></div>
+        <div class="buy-f"><label for="groomPhone">2. TELEFON *</label><input id="groomPhone" type="tel" required placeholder="05XX XXX XX XX"></div>
+        <div class="buy-f" style="grid-column:1/-1"><label for="shootDate">ÇEKİM TARİHİ *</label><input id="shootDate" type="date" required></div>
+        <div class="buy-f" style="grid-column:1/-1"><label for="shootLocationText">ÇEKİM YERİ / MEKÂN (İSTEĞE BAĞLI)</label><input id="shootLocationText" placeholder="Örn. Bismil Çekim Platosu, Diyarbakır — bilmiyorsanız boş bırakın"></div>
+        <div class="buy-f" style="grid-column:1/-1"><label for="purchaseNotes">EK NOTLAR (İSTEĞE BAĞLI)</label><textarea id="purchaseNotes" placeholder="Kına, düğün, dış çekim, video, ikinci tarih veya özel isteklerinizi kısaca yazın" style="min-height:74px;resize:vertical"></textarea></div>
         <div style="grid-column:1/-1">
-          <label style="font-size:10px;font-weight:800;letter-spacing:.06em;color:#6a5d4c">İSTEĞE BAĞLI EK HİZMETLER</label>
-          <div style="display:grid;gap:8px;background:#f4ede2;border:1px solid #e6d8c5;border-radius:8px;padding:12px;margin-top:6px">
-            <label style="display:flex;align-items:flex-start;gap:9px;font-size:12px"><input type="checkbox" id="extraClip" value="Dış Çekim Klibi" data-extra-price="7500" style="margin-top:3px"><span><strong>Dış Çekim Klibi</strong> <span class="muted" style="font-size:10px">+7.500 ₺</span></span></label>
-            <label style="display:flex;align-items:flex-start;gap:9px;font-size:12px"><input type="checkbox" id="extraSalon" value="Salon Çekimi" data-extra-price="7500" style="margin-top:3px"><span><strong>Salon Çekimi</strong> <span class="muted" style="font-size:10px">+7.500 ₺</span></span></label>
-          </div>
+          <details style="background:#f8f3ec;border:1px dashed var(--line);border-radius:8px;padding:10px 12px">
+            <summary style="cursor:pointer;font-size:11px;font-weight:800;color:#6a5d4c">İndirim kodum var</summary>
+            <div class="buy-f" style="margin-top:10px">
+              <div style="display:grid;grid-template-columns:1fr auto;gap:8px">
+                <input id="discountCode" autocomplete="off" maxlength="32" placeholder="Size verilen özel kod" style="text-transform:uppercase">
+                <button type="button" id="applyDiscountButton" class="btn" style="background:var(--red);color:#fff;padding:0 16px;font-size:11px">KODU UYGULA</button>
+              </div>
+              <span id="discountCodeStatus" style="font-size:10px;color:var(--muted)" role="status">Özel kodunuz varsa girip uygulayın.</span>
+            </div>
+          </details>
         </div>
-        <div class="buy-f" style="grid-column:1/-1">
-          <label for="discountCode">ÖZEL İNDİRİM KODU (VARSA)</label>
-          <div style="display:grid;grid-template-columns:1fr auto;gap:8px">
-            <input id="discountCode" autocomplete="off" maxlength="32" placeholder="Size verilen özel kod" style="text-transform:uppercase">
-            <button type="button" id="applyDiscountButton" class="btn" style="background:var(--red);color:#fff;padding:0 16px;font-size:11px">KODU UYGULA</button>
-          </div>
-          <span id="discountCodeStatus" style="font-size:10px;color:var(--muted)" role="status">Özel kodunuz varsa girip uygulayın.</span>
-        </div>
-        <div class="buy-f"><label for="depositAmount">ÖDEMEK İSTEDİĞİNİZ KAPORA (₺) *</label><input id="depositAmount" type="number" min="1" step="1" placeholder="Örn. 3000" required inputmode="numeric"><span style="font-size:10px;color:var(--muted)">Kapora tutarını siz belirleyebilirsiniz.</span></div>
-        <div class="buy-f" style="grid-column:1/-1">
-          <label>ÖDEME YÖNTEMİ *</label>
-          <div style="display:grid;gap:8px;background:#f4ede2;border:1px solid #e6d8c5;border-radius:8px;padding:12px;margin-top:6px">
-            <label style="display:flex;gap:9px;font-size:12px"><input type="radio" name="paymentMethod" value="Nakit / Havale" checked required><span>Nakit / Havale</span></label>
-            <label style="display:flex;gap:9px;font-size:12px"><input type="radio" name="paymentMethod" value="Kredi Kartı ile Ödeme" required><span>Kredi kartıyla ödeme <span class="muted" style="font-size:10px">(WhatsApp üzerinden)</span></span></label>
+        <div class="buy-f"><label for="depositAmount">KAPORA TUTARI (₺) *</label><input id="depositAmount" type="number" min="1" step="1" placeholder="Örn. 3000" required inputmode="numeric"><span style="font-size:10px;color:var(--muted)">Tutarı siz belirleyebilirsiniz.</span></div>
+        <div class="buy-f"><label>ÖDEME YÖNTEMİ *</label>
+          <div style="display:grid;gap:6px;background:#f4ede2;border:1px solid #e6d8c5;border-radius:8px;padding:10px;margin-top:4px">
+            <label style="display:flex;gap:8px;font-size:12px"><input type="radio" name="paymentMethod" value="Nakit / Havale" checked required><span>Nakit / Havale</span></label>
+            <label style="display:flex;gap:8px;font-size:12px"><input type="radio" name="paymentMethod" value="Kredi Kartı ile Ödeme" required><span>Kredi kartı <span class="muted" style="font-size:10px">(WhatsApp'tan)</span></span></label>
           </div>
         </div>
         <div style="grid-column:1/-1">
           <div style="display:grid;grid-template-columns:1fr auto;gap:6px 12px;padding:15px;background:#231a13;color:#fff;border-radius:10px">
             <span style="font-size:12px;color:#e1d4c6">Paket fiyatı</span><strong id="summaryBase" style="text-align:right">0 ₺</strong>
-            <span style="font-size:12px;color:#e1d4c6">Ek hizmetler</span><strong id="summaryExtras" style="text-align:right">0 ₺</strong>
-            <span style="font-size:12px;color:#e1d4c6">Ara toplam</span><strong id="summarySubtotal" style="text-align:right">0 ₺</strong>
             <span style="font-size:12px;color:#e1d4c6">İndirim</span><strong id="summaryDiscount" style="text-align:right">0 ₺</strong>
             <span style="font-size:12px;color:#e1d4c6">Toplam tutar</span><strong id="summaryTotal" style="text-align:right;font-size:22px;color:var(--gold2)">0 ₺</strong>
             <span style="font-size:12px;color:#e1d4c6">Kapora</span><strong id="summaryDeposit" style="text-align:right">0 ₺</strong>
             <span style="font-size:12px;color:#e1d4c6">Kalan ödeme</span><strong id="summaryBalance" style="text-align:right">0 ₺</strong>
           </div>
         </div>
-        <div class="buy-f" style="grid-column:1/-1"><label for="purchaseNotes">EK NOTLAR (İSTEĞE BAĞLI)</label><textarea id="purchaseNotes" placeholder="Özel istekleriniz veya eklemek istedikleriniz" style="min-height:70px;resize:vertical"></textarea></div>
-        <div style="grid-column:1/-1"><label style="display:flex;align-items:flex-start;gap:9px;font-size:12px;background:#f8f3ec;border-radius:8px;padding:12px"><input type="checkbox" id="contractAccepted" required style="margin-top:3px">Rezervasyon talebimin stüdyo tarafından onaylandıktan sonra kesinleşeceğini, kapora ve kalan ödeme bilgilerinin talep niteliğinde olduğunu kabul ediyorum. *</label></div>
+        <div style="grid-column:1/-1"><label style="display:flex;align-items:flex-start;gap:9px;font-size:12px;background:#f8f3ec;border-radius:8px;padding:12px"><input type="checkbox" id="contractAccepted" required style="margin-top:3px">Rezervasyon talebimin stüdyo onayından sonra kesinleşeceğini kabul ediyorum. *</label></div>
       </div>
-      <p class="muted" style="font-size:11px;margin:16px 0">Ek hizmetlerin her biri 7.500 ₺'dir. Kredi kartıyla ödeme seçeneğinde ödeme işlemi WhatsApp üzerinden görüşülür; bu form karttan tahsilat yapmaz. Rezervasyon tarihi ve fiyat stüdyo onayından sonra kesinleşir.</p>
+      <p class="muted" style="font-size:11px;margin:14px 0">Tarih ve fiyat stüdyo onayı ile kesinleşir. Kredi kartı ödemesi WhatsApp üzerinden görüşülür; bu form karttan tahsilat yapmaz.</p>
       <button type="submit" class="btn" style="width:100%;background:#1e9e5c;color:#fff;justify-content:center;min-height:50px">REZERVASYON TALEBİ GÖNDER</button>
     </form>
   </div>
@@ -1183,11 +1139,6 @@ document.getElementById('shootDate').min = today;
 
 /* ====== REZERVASYON + INDIRIM ====== */
 const purchaseForm = document.getElementById('purchaseForm');
-const shootLocation = document.getElementById('shootLocation');
-const otherLocationWrap = document.getElementById('otherLocationWrap');
-const otherLocation = document.getElementById('otherLocation');
-const extraClip = document.getElementById('extraClip');
-const extraSalon = document.getElementById('extraSalon');
 const depositAmount = document.getElementById('depositAmount');
 const discountCodeInput = document.getElementById('discountCode');
 const discountCodeStatus = document.getElementById('discountCodeStatus');
@@ -1199,17 +1150,9 @@ function currentPackageBase(){
   const m = document.getElementById('purchasePackageValue').value.match(/([\d.]+)\s*₺/);
   return m ? Number(m[1].replace(/\./g, '')) : 0;
 }
-function selectedExtras(){
-  const items = [];
-  if (extraClip.checked) items.push({ name: extraClip.value, price: 7500 });
-  if (extraSalon.checked) items.push({ name: extraSalon.value, price: 7500 });
-  return items;
-}
 function updatePurchaseTotals(){
   const base = currentPackageBase();
-  const extras = selectedExtras();
-  const extraTotal = extras.reduce((s, i) => s + i.price, 0);
-  const subtotal = base + extraTotal;
+  const subtotal = base;
   const discount = Math.min(appliedDiscountAmount, subtotal);
   const total = Math.max(0, subtotal - discount);
 
@@ -1218,15 +1161,13 @@ function updatePurchaseTotals(){
   if (deposit > total){ deposit = total; depositAmount.value = String(total); }
 
   document.getElementById('summaryBase').textContent = money(base);
-  document.getElementById('summaryExtras').textContent = money(extraTotal);
-  document.getElementById('summarySubtotal').textContent = money(subtotal);
   document.getElementById('summaryDiscount').textContent = discount ? '−' + money(discount) : money(0);
   document.getElementById('summaryTotal').textContent = money(total);
   document.getElementById('summaryDeposit').textContent = money(deposit);
   document.getElementById('summaryBalance').textContent = money(total - deposit);
   depositAmount.max = String(total);
   document.getElementById('purchasePackagePrice').textContent = money(total);
-  return { base, extras, extraTotal, subtotal, discount, total, deposit, balance: total - deposit };
+  return { base, extras: [], extraTotal: 0, subtotal, discount, total, deposit, balance: total - deposit };
 }
 
 async function callSupabaseRpc(name, payload){
@@ -1247,8 +1188,6 @@ function clearAppliedDiscount(msg){
   discountCodeStatus.style.color = '';
   updatePurchaseTotals();
 }
-extraClip.addEventListener('change', () => discountVerified ? clearAppliedDiscount('Ek hizmetler değişti. İndirim kodunu yeniden uygulayın.') : updatePurchaseTotals());
-extraSalon.addEventListener('change', () => discountVerified ? clearAppliedDiscount('Ek hizmetler değişti. İndirim kodunu yeniden uygulayın.') : updatePurchaseTotals());
 depositAmount.addEventListener('input', updatePurchaseTotals);
 discountCodeInput.addEventListener('input', () => {
   discountCodeInput.value = discountCodeInput.value.toUpperCase().replace(/\s+/g, '');
@@ -1279,13 +1218,12 @@ document.getElementById('applyDiscountButton').addEventListener('click', async (
 const purchaseModal = document.getElementById('purchaseModal');
 function openPurchaseForm(name, price){
   purchaseForm.reset();
-  extraClip.checked = false; extraSalon.checked = false; depositAmount.value = '';
+  depositAmount.value = '';
   appliedDiscountCode = ''; appliedDiscountAmount = 0; discountVerified = false;
   discountCodeStatus.textContent = 'Özel kodunuz varsa girip uygulayın.'; discountCodeStatus.style.color = '';
   const ab = document.getElementById('applyDiscountButton'); ab.disabled = false; ab.textContent = 'KODU UYGULA';
   document.getElementById('purchasePackageName').textContent = name;
   document.getElementById('purchasePackageValue').value = name + ' - ' + price;
-  otherLocationWrap.hidden = true; otherLocation.required = false; otherLocation.value = '';
   updatePurchaseTotals();
   purchaseModal.classList.add('active'); purchaseModal.setAttribute('aria-hidden', 'false');
   document.body.style.overflow = 'hidden';
@@ -1298,18 +1236,6 @@ document.querySelectorAll('[data-package]').forEach(b => b.addEventListener('cli
 document.getElementById('purchaseClose').addEventListener('click', closePurchaseForm);
 purchaseModal.addEventListener('click', e => { if (e.target === purchaseModal) closePurchaseForm(); });
 
-shootLocation.addEventListener('change', () => {
-  const need = shootLocation.value === 'other';
-  otherLocationWrap.hidden = !need; otherLocation.required = need;
-  if (!need) otherLocation.value = '';
-});
-
-document.getElementById('secondDateToggle').addEventListener('change', () => {
-  const on = document.getElementById('secondDateToggle').checked;
-  document.getElementById('secondDateWrap').style.display = on ? 'grid' : 'none';
-  if (!on) { document.getElementById('shootDate2').value = ''; document.getElementById('shootDate2Label').value = ''; }
-});
-
 /* ====== REZERVASYON GONDER ====== */
 purchaseForm.addEventListener('submit', async e => {
   e.preventDefault();
@@ -1318,20 +1244,11 @@ purchaseForm.addEventListener('submit', async e => {
   const groomName = document.getElementById('groomName').value.trim();
   const bridePhone = document.getElementById('bridePhone').value.trim();
   const groomPhone = document.getElementById('groomPhone').value.trim();
-  const eventType = document.getElementById('eventType').value;
   const date = document.getElementById('shootDate').value;
-  const useSecondDate = document.getElementById('secondDateToggle').checked;
-  const date2 = useSecondDate ? document.getElementById('shootDate2').value : '';
-  const date2Label = useSecondDate ? document.getElementById('shootDate2Label').value : '';
-  const locSel = shootLocation.value === 'other' ? otherLocation.value.trim() : shootLocation.value;
-  const address = document.getElementById('venueAddress').value.trim();
+  const locSel = document.getElementById('shootLocationText').value.trim();
   const notes = document.getElementById('purchaseNotes').value.trim();
 
-  if (!packageValue || !brideName || !groomName || !bridePhone || !groomPhone || !eventType || !date || !locSel){ alert('Lütfen yıldızlı alanların tamamını doldurun.'); return; }
-  if (useSecondDate && !date2){ alert('2. tarihi seçin.'); document.getElementById('shootDate2').focus(); return; }
-  if (useSecondDate && !date2Label){ alert('2. tarihin ne olduğunu seçin.'); document.getElementById('shootDate2Label').focus(); return; }
-  if (useSecondDate && date2 === date){ alert('2. tarih 1. tarihle aynı olamaz. Aynı günse ikinci tarih eklemeyin.'); document.getElementById('shootDate2').focus(); return; }
-  if (shootLocation.value === 'other' && !locSel){ alert('Lütfen mekân adını yazın.'); otherLocation.focus(); return; }
+  if (!packageValue || !brideName || !groomName || !bridePhone || !groomPhone || !date){ alert('Lütfen yıldızlı alanların tamamını doldurun.'); return; }
 
   const totals = updatePurchaseTotals();
   if (discountCodeInput.value.trim() && (!discountVerified || discountCodeInput.value.trim().toUpperCase() !== appliedDiscountCode)){
@@ -1343,7 +1260,6 @@ purchaseForm.addEventListener('submit', async e => {
   if (dep < 1 || dep > totals.total || !Number.isFinite(dep)){ alert('Lütfen geçerli bir kapora tutarı girin (en az 1 ₺).'); depositAmount.focus(); return; }
 
   const formattedDate = new Date(date + 'T12:00:00').toLocaleDateString('tr-TR');
-  const formattedDate2 = date2 ? new Date(date2 + 'T12:00:00').toLocaleDateString('tr-TR') : '';
   const packageName = packageValue.replace(/\s*-\s*[\d.]+\s*₺\s*$/, '').trim();
   const message = [
     'Merhaba Ceyhun Fotoğrafçılık Studio 👋', '',
@@ -1351,17 +1267,13 @@ purchaseForm.addEventListener('submit', async e => {
     'Seçilen paket: ' + packageName,
     'Gelin adı soyadı: ' + brideName, 'Damat adı soyadı: ' + groomName,
     '1. telefon: ' + bridePhone, '2. telefon: ' + groomPhone,
-    'Çekim türü: ' + eventType,
-    useSecondDate ? 'Tarihler: 1) ' + formattedDate + '  ·  2) ' + formattedDate2 + ' (' + date2Label + ')' : 'Çekim tarihi: ' + formattedDate,
-    'Çekim yeri: ' + locSel,
+    'Çekim tarihi: ' + formattedDate,
+    locSel ? 'Çekim yeri: ' + locSel : '',
     'Paket fiyatı: ' + money(totals.base),
-    totals.extras.length ? 'Ek hizmetler: ' + totals.extras.map(i => i.name + ' (' + money(i.price) + ')').join(', ') : 'Ek hizmetler: Yok',
-    'Ara toplam: ' + money(totals.subtotal),
     totals.discount > 0 ? 'İndirim kodu: ' + appliedDiscountCode + ' (-' + money(totals.discount) + ')' : 'İndirim: Yok',
     'İndirim sonrası toplam: ' + money(totals.total),
     'Kapora: ' + money(totals.deposit), 'Kalan ödeme: ' + money(totals.balance),
-    'Adres / buluşma noktası: ' + (address || '—'),
-    notes ? 'Ek notlar: ' + notes : '', '',
+    notes ? 'Notlar: ' + notes : '', '',
     'Bu bir rezervasyon talebidir. Tarih ve fiyat stüdyo onayı ile kesinleşir.'
   ].filter(Boolean).join('\n');
 
@@ -1370,12 +1282,12 @@ purchaseForm.addEventListener('submit', async e => {
   button.disabled = true; button.textContent = 'REZERVASYON KAYDEDİLİYOR...';
   const reservation = {
     bride_name: brideName, groom_name: groomName, bride_phone: bridePhone, groom_phone: groomPhone,
-    event_type: eventType, shoot_date: date, shoot_date2: useSecondDate ? date2 : null,
-    shoot_date2_label: useSecondDate ? date2Label : null,
-    shoot_location: locSel, venue_address: address || null,
+    event_type: 'Paket rezervasyonu', shoot_date: date, shoot_date2: null,
+    shoot_date2_label: null,
+    shoot_location: locSel || null, venue_address: null,
     package_name: packageName, package_price: totals.subtotal, base_package_price: totals.base,
     discount_code: appliedDiscountCode || null, discount_amount: totals.discount,
-    extra_services: totals.extras.length ? totals.extras.map(i => i.name + ' (' + money(i.price) + ')').join(', ') : 'Ek hizmet seçilmedi',
+    extra_services: 'Ek hizmet seçilmedi',
     contract_accepted: true, deposit_amount: totals.deposit,
     payment_method: document.querySelector('input[name="paymentMethod"]:checked')?.value || 'Nakit / Havale',
     payment_status: 'Ödenmedi', reservation_status: 'Bekliyor', notes: notes || null
