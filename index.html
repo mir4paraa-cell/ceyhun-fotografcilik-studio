@@ -62,6 +62,7 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
+    { "@type": "Question", "name": "Özayverdi Wedding'e özel 12.000 ₺ paketi kimler için geçerli?", "acceptedAnswer": { "@type": "Answer", "text": "Düğün Premium ile aynı tüm içeriği sunar ve yalnızca düğününü Özayverdi Wedding'de yapan çiftlere özeldir; rezervasyonda mekân teyit edilir." } },
     { "@type": "Question", "name": "Rezervasyon nasıl işliyor?", "acceptedAnswer": { "@type": "Answer", "text": "Paketinizin altındaki düğmeyle ya da WhatsApp'tan talebinizi iletirsiniz; uygunluğu teyit ederiz. Tarih ve fiyat, kaporanız alındıktan sonra kesinleşir." } },
     { "@type": "Question", "name": "Fotoğraflar nasıl teslim edilir?", "acceptedAnswer": { "@type": "Answer", "text": "Nişan ve düğün paketlerinde dijital teslim vardır; önizleme kareler kısa sürede gelir. Albüm ve kanvas tablolar, seçim sonrası özenle hazırlanıp teslim edilir." } },
     { "@type": "Question", "name": "Çekim yerini kendim mi seçeceğim?", "acceptedAnswer": { "@type": "Answer", "text": "Dilerseniz siz seçin, dilerseniz birlikte belirleyelim. Bismil Çekim Platosu, Pandora Çekim Platosu ve il dışı mekânlar için size özel önerilerimiz vardır." } },
@@ -536,6 +537,31 @@ main,.ticker,footer{position:relative;z-index:1}
 footer{background:rgba(18,14,11,.82) !important}
 @media (prefers-reduced-motion:reduce){#page-backdrop{animation:none;transform:none}}
 </style>
+<style id="ozayverdi-style">
+/* ===== ÖZAYVERDİ WEDDING'E ÖZEL KAMPANYA ===== */
+.package.ozayverdi{grid-column:1/-1;transform:none;background:linear-gradient(125deg,#1e150e 0%,#2b1e12 55%,#1a120c 100%);border:1px solid #7c5d33;box-shadow:0 24px 60px rgba(20,12,6,.35)}
+.package.ozayverdi .ribbon{background:linear-gradient(135deg,#fff2bf,#e4a92f);color:#241905;top:0;left:0;border-radius:0 0 999px 0;padding:9px 22px 9px 16px;font-size:11px;letter-spacing:.18em;box-shadow:0 8px 24px rgba(228,169,47,.42)}
+.oz-grid{display:grid;grid-template-columns:minmax(260px,.82fr) 1.18fr;gap:26px;align-items:stretch;padding:34px 28px 26px}
+.oz-media{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:3px;border-radius:12px;overflow:hidden;min-height:300px;background:#140e0a}
+.oz-media img{width:100%;height:100%;object-fit:cover;display:block}
+.oz-media .cap{position:absolute;left:14px;bottom:12px;font-size:9px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#fff;text-shadow:0 2px 10px #000;background:rgba(20,14,8,.55);padding:6px 10px;border-radius:4px}
+.oz-body{display:flex;flex-direction:column;justify-content:center}
+.package.ozayverdi .pkg-tag{align-self:flex-start;background:linear-gradient(135deg,#fff0b3,#e8b13c);color:#241905;font-size:9px;letter-spacing:.12em}
+.package.ozayverdi h3{font-size:clamp(24px,2.5vw,32px);margin:8px 0 4px}
+.oz-price-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin-top:6px}
+.package.ozayverdi .price{margin-top:0;font-size:clamp(32px,3.4vw,44px)}
+.oz-old{font-size:12px;color:#c7b69d}
+.oz-old s{opacity:.8}
+.oz-old b{color:#f6da8e}
+.package.ozayverdi .pkg-list{margin:14px 0 16px;grid-template-columns:1fr 1fr;gap:7px 18px}
+.package.ozayverdi .pkg-list li{color:#e6dccb;font-size:12px}
+.package.ozayverdi .pkg-btn{max-width:340px;background:linear-gradient(135deg,#fff0b3,#e5ad37);color:#241905;border:0;min-height:50px;font-size:12px;letter-spacing:.08em;margin-top:4px}
+.package.ozayverdi .pkg-btn:hover{background:linear-gradient(135deg,#fff6d4,#f2bd4a)}
+.oz-note{font-size:11px;color:#c9b69a;margin:14px 0 0;line-height:1.65}
+.oz-note b{color:#f3d892}
+@media (max-width:860px){.oz-grid{grid-template-columns:1fr;padding:26px 18px 20px;gap:18px}.oz-media{min-height:200px}.package.ozayverdi .pkg-list{grid-template-columns:1fr}.package.ozayverdi .ribbon{font-size:9px;padding:7px 16px 7px 12px}}
+@media (prefers-reduced-motion:reduce){.package.ozayverdi,.package.ozayverdi .pkg-btn{transition:none}}
+</style>
 </head>
 <body>
 <div id="page-backdrop" aria-hidden="true"></div>
@@ -730,6 +756,31 @@ footer{background:rgba(18,14,11,.82) !important}
           <button type="button" class="pkg-btn" data-package="Kapsamlı Düğün Çekimi" data-price="20.000 ₺">ÖZEL PAKET OLUŞTUR</button>
         </div>
       </article>
+
+      <article class="package featured ozayverdi reveal" data-d="3">
+        <div class="ribbon">✦ ÖZAYVERDİ WEDDING'E ÖZEL KAMPANYA ✦</div>
+        <div class="oz-grid">
+          <div class="oz-media">
+            <img src="images/02.jpg" alt="Özayverdi Wedding düğün çekimi" loading="lazy">
+            <img src="images/03.jpg" alt="Gelin-damat dış çekimi" loading="lazy">
+            <span class="cap">Özayverdi Wedding · Düğün Premium</span>
+          </div>
+          <div class="oz-body">
+            <div class="pkg-tag">YALNIZCA ÖZAYVERDİ WEDDING'DE DÜĞÜN YAPAN ÇİFTLERE ÖZEL</div>
+            <h3>Özayverdi Wedding'e Özel Düğün Premium</h3>
+            <p class="pkg-desc">15.999 ₺'lik <b>Düğün Premium</b> paketinin tüm içeriği, düğününü Özayverdi Wedding'de yapan çiftlere özel fiyatla.</p>
+            <div class="oz-price-row">
+              <div class="price">12.000 ₺</div>
+              <div class="oz-old">Normal fiyat <s>15.999 ₺</s> · <b>3.999 ₺ avantaj</b></div>
+            </div>
+            <ul class="pkg-list">
+              <li>Düğün günü fotoğraf çekimi</li><li>Kına ve düğün dış çekimi</li><li>Gelin &amp; damat özel çekimi</li><li>Profesyonel renk düzenleme</li><li>Özenli seçim ve düzenleme</li><li>Dijital teslim + büyük albüm</li><li>2 aile albümü · kanvas tablo</li>
+            </ul>
+            <button type="button" class="pkg-btn" data-package="Özayverdi Wedding'e Özel (Düğün Premium)" data-price="12.000 ₺">ÖZEL PAKETİ TALEP ET →</button>
+            <p class="oz-note">✦ Bu kampanya yalnızca düğününü <b>Özayverdi Wedding</b>'de gerçekleştiren çiftler için geçerlidir; rezervasyon sırasında mekân bilgisi teyit edilir.</p>
+          </div>
+        </div>
+      </article>
     </div>
 
     <div class="pay-note reveal">💳 Kredi kartıyla ödeme ve taksit seçenekleri için <a href="https://wa.me/905522369828?text=Merhaba%2C%20kredi%20kart%C4%B1yla%20%C3%B6deme%20ve%20taksit%20se%C3%A7enekleri%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">WhatsApp'tan bilgi alın</a>.</div>
@@ -868,6 +919,7 @@ footer{background:rgba(18,14,11,.82) !important}
           <option value="">Paket veya çekim seçin</option>
           <option>Nişan Zarafeti - 11.999 TL</option>
           <option>Düğün Premium - 15.999 TL</option>
+          <option>Özayverdi Wedding'e Özel (Düğün Premium) - 12.000 TL</option>
           <option>Kapsamlı Düğün Çekimi - 20.000 TL</option>
           <option>Düğün Çekimi</option>
           <option>Gelin & Damat Çekimi</option>
@@ -891,6 +943,7 @@ footer{background:rgba(18,14,11,.82) !important}
       </div>
     </div>
     <div class="faq reveal">
+      <details><summary>Özayverdi Wedding'e özel 12.000 ₺ paketi kimler için geçerli?</summary><p>Bu paket, <b>Düğün Premium</b> ile aynı tüm içeriği sunar ve yalnızca düğününü Özayverdi Wedding'de yapan çiftlere özeldir. Rezervasyon talebinizde mekân bilgisi teyit edilir.</p></details>
       <details><summary>Rezervasyon nasıl işliyor?</summary><p>Paketinizin altındaki düğmeyle ya da WhatsApp'tan talebinizi iletirsiniz; uygunluğu teyit ederiz. Tarih ve fiyat, kaporanız alındıktan sonra kesinleşir.</p></details>
       <details><summary>Fotoğraflar nasıl teslim edilir?</summary><p>Nişan ve düğün paketlerinde dijital teslim vardır; önizleme kareler kısa sürede gelir. Albüm ve kanvas tablolar, seçim sonrası özenle hazırlanıp teslim edilir.</p></details>
       <details><summary>Çekim yerini kendim mi seçeceğim?</summary><p>Dilerseniz siz seçin, dilerseniz birlikte belirleyelim. Bismil Çekim Platosu, Pandora Çekim Platosu ve il dışı mekânlar için size özel önerilerimiz vardır.</p></details>
@@ -956,6 +1009,7 @@ footer{background:rgba(18,14,11,.82) !important}
       <span id="purchasePackageName" style="font-weight:800;font-size:13px">Paket</span>
       <strong id="purchasePackagePrice" style="font-size:26px;color:var(--red)">Fiyat</strong>
     </div>
+    <div id="ozayverdiNotice" style="display:none;background:#fff4d6;border:1px solid #e5c982;color:#5c4416;border-radius:8px;padding:10px 12px;font-size:11px;margin:-10px 0 16px;line-height:1.6">✦ Bu özel fiyat yalnızca düğününü <b>Özayverdi Wedding</b>'de yapan çiftlere uygulanır. Rezervasyon sırasında mekân teyit edilir.</div>
     <form id="purchaseForm">
       <input type="hidden" id="purchasePackageValue">
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
@@ -1222,6 +1276,7 @@ function openPurchaseForm(name, price){
   appliedDiscountCode = ''; appliedDiscountAmount = 0; discountVerified = false;
   discountCodeStatus.textContent = 'Özel kodunuz varsa girip uygulayın.'; discountCodeStatus.style.color = '';
   const ab = document.getElementById('applyDiscountButton'); ab.disabled = false; ab.textContent = 'KODU UYGULA';
+  document.getElementById('ozayverdiNotice').style.display = name.includes('Özayverdi') ? 'block' : 'none';
   document.getElementById('purchasePackageName').textContent = name;
   document.getElementById('purchasePackageValue').value = name + ' - ' + price;
   updatePurchaseTotals();
@@ -1267,6 +1322,7 @@ purchaseForm.addEventListener('submit', async e => {
     'Seçilen paket: ' + packageName,
     'Gelin adı soyadı: ' + brideName, 'Damat adı soyadı: ' + groomName,
     '1. telefon: ' + bridePhone, '2. telefon: ' + groomPhone,
+    packageName.includes('Özayverdi') ? 'Özel kampanya: Özayverdi Wedding (mekân teyidi gerekli)' : '',
     'Çekim tarihi: ' + formattedDate,
     locSel ? 'Çekim yeri: ' + locSel : '',
     'Paket fiyatı: ' + money(totals.base),
@@ -1282,7 +1338,7 @@ purchaseForm.addEventListener('submit', async e => {
   button.disabled = true; button.textContent = 'REZERVASYON KAYDEDİLİYOR...';
   const reservation = {
     bride_name: brideName, groom_name: groomName, bride_phone: bridePhone, groom_phone: groomPhone,
-    event_type: 'Paket rezervasyonu', shoot_date: date, shoot_date2: null,
+    event_type: packageName.includes('Özayverdi') ? 'Özayverdi Wedding - Düğün Premium' : 'Paket rezervasyonu', shoot_date: date, shoot_date2: null,
     shoot_date2_label: null,
     shoot_location: locSel || null, venue_address: null,
     package_name: packageName, package_price: totals.subtotal, base_package_price: totals.base,
